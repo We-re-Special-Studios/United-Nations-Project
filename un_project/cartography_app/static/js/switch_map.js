@@ -1,4 +1,3 @@
-
 function switchMap(mapId, newUrl, buttonElement) {
     // Switch image
     const img = document.getElementById(`map-image-${mapId}`);
@@ -43,17 +42,14 @@ document.addEventListener("DOMContentLoaded", function () {
         yearContainer.appendChild(button);
     });
 
+    // Select the newest year by default, or All Years if no maps exist.
+    const defaultYear = years.length > 0 ? years[0] : "all";
+
     // Handle year selection.
-    yearContainer.addEventListener("click", function (event) {
-        const button = event.target.closest("button[data-year]");
-
-        if (!button) return;
-
-        const selectedYear = button.dataset.year;
-
+    function selectYear(selectedYear) {
         // Update active button styling.
         yearContainer.querySelectorAll("button[data-year]").forEach(btn => {
-            btn.classList.toggle("active", btn === button);
+            btn.classList.toggle("active", btn.dataset.year === selectedYear);
         });
 
         // Show all maps or only maps from the selected year.
@@ -70,5 +66,17 @@ document.addEventListener("DOMContentLoaded", function () {
                 divider.style.display = isVisible ? "" : "none";
             }
         });
+    }
+
+    // Handle year selection clicks.
+    yearContainer.addEventListener("click", function (event) {
+        const button = event.target.closest("button[data-year]");
+
+        if (!button) return;
+
+        selectYear(button.dataset.year);
     });
+
+    // Apply the newest year immediately on page load.
+    selectYear(defaultYear);
 });

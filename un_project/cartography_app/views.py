@@ -12,11 +12,18 @@ def interactive_un_map(request):
 
 def historical_maps(request):
     map_type = request.GET.get("type", "Official")
-    maps = (CartographyMap.objects.filter(type=map_type).order_by("-map_date"))
+    maps = CartographyMap.objects.filter(type=map_type).order_by("-map_date")
+
+    latest_year = None
+    if map_type == "Official":
+        latest_map = maps.first()
+        if latest_map:
+            latest_year = latest_map.map_date.year
 
     return render(request, "historical_maps.html", {
         "maps": maps,
         "current_type": map_type,
+        "latest_year": latest_year,
     })
 
 def historical_map_detail(request, slug):
